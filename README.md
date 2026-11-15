@@ -1,29 +1,14 @@
 # zetamaxxer
 
-Lightweight Chrome userscript for Zetamac Arithmetic telemetry, high-precision latency tracking, and post-run performance analysis.
+Lightweight Chrome userscript for logging Zetamac runs.
 
 ---
 
 ## Overview
 
-`zetamaxxer` hooks into [Zetamac Arithmetic](https://arithmetic.zetamac.com/) to monitor problem transitions, capture keystroke evaluations, and record per-equation latency using the browser `performance.now()` API. When your 120-second session finishes, it presents a telemetry HUD overlay detailing your score, response times, hardest problems, and operator breakdowns.
+`zetamaxxer` hooks into [Zetamac Arithmetic](https://arithmetic.zetamac.com/) to track problems and their allocated time using the browser `performance.now()` API. When your session finishes, it presents a telemetry HUD overlay detailing your score, response times, and a filter for problems by time.
 
 All run summaries persist locally in `localStorage` so historical telemetry remains available across sessions.
-
----
-
-## Core Features
-
-- **Microsecond Precision Stopwatch**: Measures the exact duration from the moment a problem renders in the DOM until the correct answer evaluates or submits.
-- **Subtle Live Ticker**: Positioned in the upper corner with live score, previous latency, and running average.
-- **Post-Run HUD Overlay**:
-  - Total score and problems solved per minute (pace).
-  - Average, median, and minimum latency metrics.
-  - Ranked breakdown of the top 5 hardest and slowest problems with latency comparison bars.
-  - Operator latency distribution (+, -, ×, ÷).
-  - One-click JSON export to the clipboard.
-- **Local Run History**: Stores historical sessions in `localStorage` with a dedicated review drawer.
-- **Zero Dependencies**: Pure vanilla JavaScript. No external libraries, build steps, or tracking scripts required.
 
 ---
 
@@ -52,7 +37,6 @@ All run summaries persist locally in `localStorage` so historical telemetry rema
 ```text
 zetamaxxer/
 ├── README.md                     # Documentation and setup instructions
-├── package.json                  # Project manifest and lint scripts
 ├── zetamac-tracker.userscript.js # Core Tampermonkey userscript
 └── .gitignore                    # Standard Git exclusions
 ```
@@ -106,13 +90,9 @@ Each session produces a structured telemetry payload:
 
 ---
 
-## Keyboard Shortcuts
+## Controls
 
 - `Esc`: Dismiss the post-run HUD overlay or session history drawer.
 - Click the top-right ticker at any time to open your past session history.
 
 ---
-
-## License
-
-MIT
